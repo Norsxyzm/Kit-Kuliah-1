@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Kit Kuliah</title>
+  <link rel="manifest" href="manifest.json">
+  <meta name="theme-color" content="#6366f1">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <link rel="apple-touch-icon" href="icon-192.png">  
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="bg-decor" aria-hidden="true">
+    <div class="blob blob-1"></div>
+    <div class="blob blob-2"></div>
+    <div class="blob blob-3"></div>
+    <div class="dots"></div>
+  </div>
+
+  <header>
+    <div class="brand">
+      <div class="brand-icon">
+        <svg viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <defs>
+            <linearGradient id="g1" x1="0" y1="0" x2="64" y2="64" gradientUnits="userSpaceOnUse">
+              <stop stop-color="#6366f1"/>
+              <stop offset="1" stop-color="#a855f7"/>
+            </linearGradient>
+          </defs>
+          <rect x="6" y="10" width="52" height="44" rx="10" fill="url(#g1)" opacity="0.15"/>
+          <path d="M18 20h20a4 4 0 0 1 4 4v24l-8-4-8 4-8-4V24a4 4 0 0 1 4-4z" fill="url(#g1)"/>
+          <path d="M42 18h6a4 4 0 0 1 4 4v22l-5-2.5-5 2.5V18z" fill="#a855f7" opacity="0.7"/>
+          <circle cx="24" cy="30" r="2" fill="#fff"/>
+          <circle cx="32" cy="30" r="2" fill="#fff"/>
+          <circle cx="24" cy="38" r="2" fill="#fff" opacity="0.7"/>
+          <circle cx="32" cy="38" r="2" fill="#fff" opacity="0.7"/>
+        </svg>
+      </div>
+      <h1>Kit Kuliah</h1>
+      <p class="tagline">Task Tracker • Snippet Manager • Jadwal & Kalender</p>
+    </div>
+
+    <div class="header-actions">
+      <button id="export-btn" class="ghost-btn" title="Export data ke JSON">⬇ Export</button>
+      <button id="import-btn" class="ghost-btn" title="Import data dari JSON">⬆ Import</button>
+      <input type="file" id="import-file" accept="application/json" hidden>
+      <button id="notif-btn" class="ghost-btn" title="Aktifkan pengingat deadline">🔔 Pengingat</button>
+      <button id="theme-btn" class="ghost-btn icon-btn" title="Ganti tema">🌙</button>
+    </div>
+  </header>
+
+  <nav>
+    <button class="tab active" data-tab="tasks">Tugas</button>
+    <button class="tab" data-tab="snippets">Snippets</button>
+    <button class="tab" data-tab="schedule">Jadwal</button>
+    <button class="tab" data-tab="calendar">Kalender</button>
+    <button class="tab" data-tab="dashboard">Dashboard</button>
+  </nav>
+
+  <main>
+    <!-- TUGAS -->
+    <section id="tab-tasks" class="tab-panel active">
+      <div class="section-head"><h2>Tugas</h2></div>
+      <form class="task-form" id="task-form">
+        <input type="text" id="task-title" placeholder="Judul tugas" required>
+        <input type="text" id="task-course" placeholder="Matkul">
+        <div class="date-time-row">
+          <input type="date" id="task-deadline" aria-label="Tanggal deadline">
+          <input type="time" id="task-time" aria-label="Jam deadline">
+        </div>
+        <button type="submit">Tambah</button>
+      </form>
+      <input type="text" id="task-search" class="search-input" placeholder="Cari tugas (judul / matkul)...">
+      <div class="filters" id="task-filters">
+        <button class="filter-btn active" data-filter="all">Semua</button>
+        <button class="filter-btn" data-filter="belum">Belum</button>
+        <button class="filter-btn" data-filter="selesai">Selesai</button>
+        <button class="filter-btn" data-filter="terlambat">Terlambat</button>
+      </div>
+      <ul class="task-list" id="task-list"></ul>
+    </section>
+
+    <!-- SNIPPETS -->
+    <section id="tab-snippets" class="tab-panel">
+      <div class="section-head"><h2>Snippets</h2></div>
+      <form class="snippet-form" id="snippet-form">
+        <input type="text" id="snippet-title" placeholder="Judul snippet" required>
+        <input type="text" id="snippet-tag" placeholder="Tag / bahasa (mis. js, css)">
+        <textarea id="snippet-body" placeholder="Isi kode..." rows="3" required></textarea>
+        <button type="submit">Tambah</button>
+      </form>
+      <input type="text" id="snippet-search" class="search-input" placeholder="Cari snippet...">
+      <ul class="snippet-list" id="snippet-list"></ul>
+    </section>
+
+    <!-- JADWAL -->
+    <section id="tab-schedule" class="tab-panel">
+      <div class="section-head"><h2>Jadwal Kuliah</h2></div>
+      <form class="schedule-form" id="schedule-form">
+        <input type="text" id="schedule-course" placeholder="Nama matkul" required>
+        <input type="text" id="schedule-room" placeholder="Ruang / dosen (opsional)">
+        <div class="schedule-row">
+          <select id="schedule-day" required>
+            <option value="">Pilih hari</option>
+            <option value="Senin">Senin</option>
+            <option value="Selasa">Selasa</option>
+            <option value="Rabu">Rabu</option>
+            <option value="Kamis">Kamis</option>
+            <option value="Jumat">Jumat</option>
+            <option value="Sabtu">Sabtu</option>
+            <option value="Minggu">Minggu</option>
+          </select>
+          <input type="time" id="schedule-start" required aria-label="Jam mulai">
+          <input type="time" id="schedule-end" required aria-label="Jam selesai">
+        </div>
+        <button type="submit">Tambah Jadwal</button>
+      </form>
+      <div class="schedule-filter" id="schedule-filter">
+        <button class="filter-btn active" data-day="all">Semua</button>
+        <button class="filter-btn" data-day="Senin">Senin</button>
+        <button class="filter-btn" data-day="Selasa">Selasa</button>
+        <button class="filter-btn" data-day="Rabu">Rabu</button>
+        <button class="filter-btn" data-day="Kamis">Kamis</button>
+        <button class="filter-btn" data-day="Jumat">Jumat</button>
+        <button class="filter-btn" data-day="Sabtu">Sabtu</button>
+        <button class="filter-btn" data-day="Minggu">Minggu</button>
+      </div>
+      <ul class="schedule-list" id="schedule-list"></ul>
+    </section>
+
+    <!-- KALENDER TAHUNAN -->
+    <section id="tab-calendar" class="tab-panel">
+      <div class="section-head"><h2>Kalender Tahunan</h2></div>
+
+      <!-- Bar navigasi tahun -->
+      <div class="calendar-nav">
+        <button id="cal-prev" class="ghost-btn" title="Tahun sebelumnya">◀</button>
+        <input type="number" id="cal-year" class="cal-year-input" min="2000" max="2100">
+        <button id="cal-next" class="ghost-btn" title="Tahun berikutnya">▶</button>
+        <button id="cal-today" class="ghost-btn" title="Ke tahun ini">Tahun Ini</button>
+      </div>
+
+      <!-- Grid 12 bulan -->
+      <div class="calendar-year" id="calendar-year"></div>
+    </section>
+
+    <!-- DASHBOARD -->
+    <section id="tab-dashboard" class="tab-panel">
+      <div class="section-head"><h2>Dashboard</h2></div>
+      <div class="dash-grid" id="dash-grid"></div>
+    </section>
+  </main>
+
+  <!-- Modal edit event kalender -->
+  <div class="modal-backdrop" id="cal-modal" hidden>
+    <div class="modal">
+      <div class="modal-head">
+        <h3 id="cal-modal-date">Tanggal</h3>
+        <button id="cal-modal-close" class="ghost-btn" title="Tutup">✕</button>
+      </div>
+      <form id="cal-event-form" class="modal-form">
+        <input type="text" id="cal-event-title" placeholder="Judul event (mis. UTS, libur)" required>
+        <textarea id="cal-event-note" placeholder="Catatan (opsional)" rows="3"></textarea>
+        <div class="modal-actions">
+          <button type="submit" class="btn-primary">Simpan</button>
+          <button type="button" id="cal-event-delete" class="btn-danger">Hapus</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <div id="toast" class="toast"></div>
+  <script src="app.js"></script>
+</body>
+</html>

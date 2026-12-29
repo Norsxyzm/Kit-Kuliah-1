@@ -1,0 +1,25 @@
+{
+  "name": "Kit Kuliah",
+  "short_name": "Kit Kuliah",
+  "description": "Task Tracker, Snippet Manager, Jadwal & Kalender Kuliah",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait-primary",
+  "background_color": "#0f0f1a",
+  "theme_color": "#6366f1",
+  "icons": [
+    {
+      "src": "Kitkuliah (1).png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "Kitkuliah.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}
