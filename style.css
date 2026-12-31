@@ -660,6 +660,7 @@ input[type="date"], input[type="time"] { color-scheme: inherit; }
   .cal-weekdays span { font-size: 0.64rem; }
   .cal-grid { grid-template-rows: repeat(6, 36px); }
   .cal-day { font-size: 0.82rem; }
+  .cal-prev { border-radius: 5px;}
 
   .dash-grid { grid-template-columns: 1fr; gap: 12px; }
   .dash-card { padding: 16px 18px; border-radius: 14px; }
