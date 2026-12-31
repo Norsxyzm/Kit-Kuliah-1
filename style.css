@@ -1,7 +1,9 @@
 /* ============================================================
-   KIT KULIAH — STYLE.CSS (LENGKAP)
-   Dioptimasi untuk Samsung Galaxy A33 (360–412px CSS viewport)
-   + tetap jalan rapi di tablet & desktop
+   KIT KULIAH — STYLE.CSS (LENGKAP FINAL)
+   - HP: nav tab bisa digeser ke samping
+   - Kalender: navigasi 1 baris: ◀ [2026] ▶ [Tahun Ini]
+   - Kalender: 12 bulan rata semua
+   - Dark mode: ikon tanggal/jam putih
    ============================================================ */
 
 :root {
@@ -185,7 +187,7 @@ h2 { font-size: 1.45rem; font-weight: 700; letter-spacing: -0.02em; line-height:
 input[type="date"], input[type="time"] { color-scheme: inherit; }
 [data-theme="dark"] input[type="date"]::-webkit-calendar-picker-indicator,
 [data-theme="dark"] input[type="time"]::-webkit-calendar-picker-indicator {
- opacity: 1; cursor: pointer;
+  filter: invert(1) brightness(1.4); opacity: 1; cursor: pointer;
 }
 [data-theme="dark"] input[type="date"]::-webkit-datetime-edit,
 [data-theme="dark"] input[type="time"]::-webkit-datetime-edit,
@@ -319,19 +321,69 @@ input[type="date"], input[type="time"] { color-scheme: inherit; }
 [data-theme="dark"] .schedule-day-badge { background: rgba(129, 140, 248, 0.2); color: #c7d2fe; }
 .schedule-item.today { border-color: var(--accent); box-shadow: 0 0 0 1px var(--accent), var(--shadow-lg); }
 
-/* ==== Kalender tahunan ==== */
+/* ============================================================
+   KALENDER TAHUNAN + NAVIGASI 1 BARIS
+   ============================================================ */
 .calendar-nav {
-  display: flex; justify-content: center; align-items: center;
-  gap: 10px; margin-bottom: 22px; flex-wrap: wrap;
+  width: 100%;
+  display: flex;
+  justify-content: center;
+  margin-bottom: 22px;
 }
+
+.calendar-nav-inner {
+  display: flex;
+  flex-direction: row;
+  flex-wrap: nowrap;
+  justify-content: center;
+  align-items: center;
+  gap: 10px;
+  max-width: 100%;
+}
+
+.cal-nav-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: 46px;
+  min-width: 52px;
+  padding: 0 14px;
+  border: 1px solid var(--border);
+  background: var(--surface);
+  color: var(--text);
+  border-radius: 14px;
+  cursor: pointer;
+  font-size: 0.95rem;
+  font-weight: 600;
+  font-family: inherit;
+  box-shadow: var(--shadow);
+  flex: 0 0 auto;
+  transition: all 0.2s;
+}
+.cal-nav-btn:hover { background: var(--hover); border-color: var(--accent); }
+
 .cal-year-input {
-  width: 110px; padding: 10px 14px;
-  border: 1px solid var(--border); border-radius: 12px;
-  font-size: 1rem; font-weight: 700; text-align: center;
-  background: var(--surface); color: var(--text);
-  font-family: inherit; backdrop-filter: blur(10px); box-shadow: var(--shadow);
+  height: 46px;
+  width: 140px;
+  padding: 0 12px;
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  background: var(--surface);
+  color: var(--text);
+  font-family: inherit;
+  font-size: 1.05rem;
+  font-weight: 700;
+  text-align: center;
+  flex: 0 0 auto;
+  box-shadow: var(--shadow);
 }
 .cal-year-input:focus { outline: none; border-color: var(--accent); box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.18); }
+
+.cal-today-btn {
+  padding: 0 16px;
+  font-size: 0.86rem;
+  white-space: nowrap;
+}
 
 .calendar-year {
   display: grid;
@@ -481,36 +533,31 @@ input[type="date"], input[type="time"] { color-scheme: inherit; }
 
 /* ============================================================
    RESPONSIVE — SAMSUNG GALAXY A33 (≤ 412px)
-   Viewport CSS HP lo sekitar 360–412px.
-   Aturan di bawah ini aktif persis di ukuran HP lo.
    ============================================================ */
 @media (max-width: 412px) {
   body { padding: 26px 14px 72px; }
 
-  /* Header lebih rapat & pas */
   h1 { font-size: 1.65rem; }
   .tagline { font-size: 0.76rem; }
   .brand-icon { width: 54px; height: 54px; border-radius: 17px; }
   .brand-icon svg { width: 34px; height: 34px; }
   .brand { gap: 9px; margin-bottom: 14px; }
 
-  /* Tombol header: 2 kolom biar rapi & gede buat jempol */
   .header-actions {
     display: grid;
     grid-template-columns: repeat(2, 1fr);
     gap: 8px;
     margin-bottom: 16px;
   }
-  .ghost-btn {
+  .header-actions .ghost-btn {
     padding: 12px 10px;
     font-size: 0.78rem;
     border-radius: 11px;
     justify-content: center;
     width: 100%;
   }
-  .ghost-btn.icon-btn { padding: 12px 10px; }
+  .header-actions .ghost-btn.icon-btn { padding: 12px 10px; }
 
-  /* NAV TAB: bisa digeser ke samping (horizontal scroll) */
   nav {
     display: flex;
     justify-content: flex-start;
@@ -536,11 +583,9 @@ input[type="date"], input[type="time"] { color-scheme: inherit; }
   }
   .tab svg { display: none; }
 
-  /* Judul section */
   .section-head { margin-bottom: 16px; padding-bottom: 10px; }
   h2 { font-size: 1.18rem; }
 
-  /* Form: 1 kolom, input tinggi buat jempol (≥ 46px) */
   .task-form, .snippet-form, .schedule-form {
     padding: 15px;
     gap: 11px;
@@ -558,11 +603,9 @@ input[type="date"], input[type="time"] { color-scheme: inherit; }
   .date-time-row { grid-template-columns: 1fr; }
   .schedule-row { grid-template-columns: 1fr; }
 
-  /* Filter pill: jarak lebih rapat */
   .filters, .schedule-filter { gap: 7px; margin-bottom: 16px; }
   .filter-btn { padding: 8px 13px; font-size: 0.78rem; }
 
-  /* List item */
   .task-item, .schedule-item {
     padding: 13px;
     gap: 11px;
@@ -581,19 +624,36 @@ input[type="date"], input[type="time"] { color-scheme: inherit; }
     min-height: 40px;
   }
 
-  /* Snippet */
   .snippet-item { padding: 13px; border-radius: 14px; }
   .snippet-head { flex-wrap: wrap; gap: 8px; }
   .snippet-title { font-size: 0.92rem; }
   .snippet-body { font-size: 0.78rem; padding: 11px; }
 
-  /* Jadwal */
   .schedule-time { min-width: 58px; padding: 6px 8px; font-size: 0.72rem; }
   .schedule-time strong { font-size: 0.84rem; }
 
-  /* Kalender: 1 kolom, tinggi tanggal pas jari */
-  .calendar-nav { gap: 8px; margin-bottom: 16px; }
-  .cal-year-input { width: 96px; padding: 10px 12px; font-size: 0.95rem; }
+  /* Navigasi kalender pas di HP: persis 1 baris, proporsi seimbang */
+  .calendar-nav { margin-bottom: 16px; }
+  .calendar-nav-inner { gap: 7px; }
+  .cal-nav-btn {
+    height: 44px;
+    min-width: 44px;
+    padding: 0 10px;
+    font-size: 0.9rem;
+    border-radius: 12px;
+  }
+  .cal-year-input {
+    height: 44px;
+    width: 104px;
+    padding: 0 8px;
+    font-size: 0.98rem;
+    border-radius: 12px;
+  }
+  .cal-today-btn {
+    padding: 0 14px;
+    font-size: 0.8rem;
+  }
+
   .calendar-year { grid-template-columns: 1fr; gap: 12px; }
   .cal-month { padding: 12px; border-radius: 14px; }
   .cal-month-title { font-size: 0.9rem; margin-bottom: 8px; }
@@ -601,32 +661,31 @@ input[type="date"], input[type="time"] { color-scheme: inherit; }
   .cal-grid { grid-template-rows: repeat(6, 36px); }
   .cal-day { font-size: 0.82rem; }
 
-  /* Dashboard 1 kolom */
   .dash-grid { grid-template-columns: 1fr; gap: 12px; }
   .dash-card { padding: 16px 18px; border-radius: 14px; }
   .dash-big { font-size: 2rem; }
   .dash-card h3 { font-size: 0.72rem; margin-bottom: 10px; }
   .dash-list li { font-size: 0.82rem; }
 
-  /* Modal */
   .modal { padding: 18px; border-radius: 14px; max-width: 100%; }
   .modal-head h3 { font-size: 0.98rem; }
 
-  /* Toast */
   .toast { bottom: 18px; padding: 11px 18px; font-size: 0.82rem; max-width: 92vw; text-align: center; }
 }
 
 /* ============================================================
-   HP SANGAT KECIL (≤ 360px) — jaga-jaga kalau zoom/display size
-   A33 lo bikin viewport lebih sempit
+   HP SANGAT KECIL (≤ 360px)
    ============================================================ */
 @media (max-width: 360px) {
   body { padding: 22px 12px 64px; }
   h1 { font-size: 1.45rem; }
-  .header-actions { grid-template-columns: 1fr 1fr; gap: 6px; }
-  .ghost-btn { font-size: 0.74rem; padding: 11px 8px; }
+  .header-actions { gap: 6px; }
+  .header-actions .ghost-btn { font-size: 0.74rem; padding: 11px 8px; }
   .tab { padding: 10px 13px; font-size: 0.8rem; }
   .task-item, .schedule-item { gap: 9px; padding: 12px; }
   .cal-grid { grid-template-rows: repeat(6, 33px); }
   .cal-day { font-size: 0.78rem; }
+  .cal-nav-btn { height: 40px; min-width: 40px; padding: 0 8px; font-size: 0.84rem; }
+  .cal-year-input { height: 40px; width: 90px; font-size: 0.92rem; }
+  .cal-today-btn { padding: 0 10px; font-size: 0.74rem; }
 }
