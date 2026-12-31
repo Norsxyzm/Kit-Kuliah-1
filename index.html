@@ -133,19 +133,19 @@
       <ul class="schedule-list" id="schedule-list"></ul>
     </section>
 
-    <!-- KALENDER TAHUNAN -->
+        <!-- KALENDER TAHUNAN -->
     <section id="tab-calendar" class="tab-panel">
       <div class="section-head"><h2>Kalender Tahunan</h2></div>
 
-      <!-- Bar navigasi tahun -->
       <div class="calendar-nav">
-        <button id="cal-prev" class="ghost-btn" title="Tahun sebelumnya">◀</button>
-        <input type="number" id="cal-year" class="cal-year-input" min="2000" max="2100">
-        <button id="cal-next" class="ghost-btn" title="Tahun berikutnya">▶</button>
-        <button id="cal-today" class="ghost-btn" title="Ke tahun ini">Tahun Ini</button>
+        <div class="calendar-nav-inner">
+          <button id="cal-prev" class="cal-nav-btn" title="Tahun sebelumnya">◀</button>
+          <input type="number" id="cal-year" class="cal-year-input" min="2000" max="2100">
+          <button id="cal-next" class="cal-nav-btn" title="Tahun berikutnya">▶</button>
+          <button id="cal-today" class="cal-nav-btn cal-today-btn" title="Ke tahun ini">Tahun Ini</button>
+        </div>
       </div>
 
-      <!-- Grid 12 bulan -->
       <div class="calendar-year" id="calendar-year"></div>
     </section>
 
